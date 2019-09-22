@@ -52,6 +52,7 @@ and have basic (`ls`,`cd`,etc) knowledge of how command prompts work.
 To start, clone the git repo down to your hard drive
 ```
 ~ $ git clone https://github.com/oaktoncsclub/project-bot/
+~ $ cd project-bot
 ~/project-bot $
 ```
 Then, make a new branch off of master to start working on
@@ -85,6 +86,9 @@ or you can run it using the cmd command `./gradlew run` (`.\gradlew.bat run` on 
 
 When sharing code, you should use hastebin, or link files in github.
 **Pastebin links will be asked to be changed to something better**
+
+As for how to write code, take a look at the [how-to-write-code](How-to-write-code) page.
+That will cover how to use the bot's Command API.
 ### Pull Requests
 
 You can create a new pull request by pushing your branch up and creating it under the pull requests tab on GitHub.
