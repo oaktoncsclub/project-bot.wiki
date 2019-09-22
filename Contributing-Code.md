@@ -73,6 +73,18 @@ To do this, run
 This will update github's version of your branch with your new commits.
 You will not be able to push new commits to master as a general rule. Don't try
 
+But wait, you say, what do I write? How do I test?
+
+You can register a bot under the [discord dev portal](https://discordapp.com/developers/applications/).
+DM me (arson#5069) the ID of your bot and I can add it to the testing channel.
+
+You should put your bot token under a `key.txt` file in the main directory.
+You can run the code with a good IDE like intellj,
+or you can try and use eclipse,
+or you can run it using the cmd command `./gradlew run` (`.\gradlew.bat run` on windows) and use any old text editor.
+
+When sharing code, you should use hastebin, or link files in github.
+**Pastebin links will be asked to be changed to something better**
 ### Pull Requests
 
 You can create a new pull request by pushing your branch up and creating it under the pull requests tab on GitHub.
