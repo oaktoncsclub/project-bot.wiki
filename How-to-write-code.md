@@ -115,3 +115,62 @@ Some methods in it return `Optional<T>`. **this means it may or may not have tha
 A `Snowflake` object represents an internal discord ID. These ID's include the time they were created, and can be stored as `long`s. Try and use the wrapper class as much as possible.
 
 If you want to send a message, call `Context#createMessage` and handle accordingly (block/subscribe/return).
+
+Now, let's write the code.
+First, we need to create a message.
+We want, for the ping command, to get the delta time between the user's message and this message.
+```java
+@CommandX(names = "ping-blocking",shortHelp = "ping but use blocking code",
+        longHelp = "this ping implementation blocks a thread until it completes.")
+public static Mono<Void> pingCommandBlocking(Context context){
+    Message m1 = context.createMessage("Pinging....").block();
+
+}
+```
+Let's check for null.
+This will prevent `NullPointerException`s from being thrown,
+and instead it will contain a more descriptive error message.
+
+```java
+@CommandX(names = "ping-blocking",shortHelp = "ping but use blocking code",
+    longHelp = "this ping implementation blocks a thread until it completes.")
+public static Mono<Void> pingCommandBlocking(Context context){
+    Message m1 = context.createMessage("Pinging....").block();
+    if(m1 == null){
+        throw new IllegalStateException("message1 can not be null");
+    }
+}
+```
+Now, let's compare times
+```java
+long msPing = m1.getTimestamp().toEpochMilli() - context.message.getTimestamp().toEpochMilli();
+```
+and then we need to edit the message we sent to include the time we got.
+The `Message` class has an `edit` method that takes in a `Consumer<MessageEditSpec>`
+
+Now, you could write an entire anonymous class to deal with this, like this.
+```java
+m1.edit(new Consumer<MessageEditSpec>() {
+    @Override
+    public void accept(MessageEditSpec messageEditSpec) {
+        messageEditSpec.setContent("Ping" + msPing + "ms");
+    }
+}).block();
+```
+But this is verbose, and only has one line of actual functionality.
+
+You should instead use a [lambda](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html)!
+
+Lambda's an essential tool to writing good Java code on a larger scale.
+Here's the edit call rewritten using one.
+```java
+m1.edit(spec -> spec.setContent("Ping:" + msPing + "ms")).block();
+```
+see? much better.
+
+You can find a lot of examples of lambdas in the `Main.java` file.
+For example, the `loadCommands` is entirely made up of, sometimes nested, lambdas.
+
+
+And finally, we need to return something.
+Any mono will work, but `Mono.empty()` is probably the best call.
