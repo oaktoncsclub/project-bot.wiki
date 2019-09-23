@@ -69,21 +69,22 @@ It's kinda complicated. It's somewhat like a monad, for people who know what tha
 you don't have to use it. If you want to use it, you can dm me (arson#5069) and I can send you the links to the docs and beginner guides.
 
 here's a crash-course:
-Flux<T> is 0 or more elements of T, which either completes, stays open forever, or crashes due to a exception
-Mono<T> is 0 or 1 elements of T, which either completes with 0 or 1 element, never completes, or crashed due to an exception.
+
+`Flux\<T>` is 0 or more elements of T, which either completes, stays open forever, or crashes due to a exception.
+`Mono\<T>` is 0 or 1 elements of T, which either completes with 0 or 1 element, never completes, or crashed due to an exception.
 
 But for people with a basic understanding of Java, I would recommend using blocking. This means a couple things:
 
-- if you have Mono<T> and you want T, you call .block()
-- if you have Flux<T> and you want Mono<T>, you call .collectList()
-- if you have Mono<T> and you want it to run but you don't want to wait for it to run, call .subscribe()
+- if you have `Mono\<T>` and you want `T`, you call `.block()`
+- if you have `Flux\<T>` and you want `Mono\<T>`, you call `.collectList()`
+- if you have `Mono\<T>` and you want it to run but you don't want to wait for it to run, call `.subscribe()`
 
-the general rule is that if you don't call .block() or .subscribe(), it won't run.
+the general rule is that if you don't call `.block()` or `.subscribe()`, it won't run.
 if you return a mono from a command, it will be ran.
 
-In pure reactor programs, there is one call to .block() for the entire program.
+In pure reactor programs, there is one call to `.block()` for the entire program.
 
-There is one .block() call right now, but writing non-blocking commands is hard.
+There is one `.block()` call right now, but writing non-blocking commands is hard.
 Nobody is expecting you too, so don't worry about it.
 
 **If you don't know what to return for your method, just `return Mono.empty()`**
@@ -111,8 +112,6 @@ For example,
 
 Some methods in it return `Optional<T>`. **this means it may or may not have that information, and calling `.get` without checking `.isPresent` will someday crash your command**
 
-You may need to cast `MessageChannel` to another class to use some methods.
-Here is a chart of that class higherarchy:
-![image](https://cdn.discordapp.com/attachments/451125724766535710/583071759155068928/68747470733a2f2f63646e2e646973636f72646170702e636f6d2f6174746163686d656e74732f3231303933383535323536.png)
-
 A `Snowflake` object represents an internal discord ID. These ID's include the time they were created, and can be stored as `long`s. Try and use the wrapper class as much as possible.
+
+If you want to send a message, call `Context#createMessage` and handle accordingly (block/subscribe/return).
