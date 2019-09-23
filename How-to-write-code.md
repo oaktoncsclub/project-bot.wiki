@@ -19,13 +19,13 @@ or use an existing class. Classes can hold multiple commands.
 For this, we will use the class `TestingCommands`. It doesn't matter that much.
 
 You need to create a static method that follows very specific rules.
-- returns Mono<Void> (`reactor.core.publisher.Mono`)
+- returns Mono\<Void> (`reactor.core.publisher.Mono`)
 - takes in Context (`win.oakcsclub.api.Context`)
 - has no other arguments
 - is static
 - is public
 
-The name of the method should be specific. Failure to follow these rules will result in nasty runtime errors with exceptions that are >1 page. :(
+The name of the method should be specific. Failure to follow these rules will result in nasty runtime errors with exceptions that are over 1 page.
 
 To make this method a command, you need to add an *annotation*. Specifically, the `@CommandX` annotation.
 
@@ -70,14 +70,14 @@ you don't have to use it. If you want to use it, you can dm me (arson#5069) and 
 
 here's a crash-course:
 
-`Flux\<T>` is 0 or more elements of T, which either completes, stays open forever, or crashes due to a exception.
-`Mono\<T>` is 0 or 1 elements of T, which either completes with 0 or 1 element, never completes, or crashed due to an exception.
+- `Flux<T>` is 0 or more elements of T, which either completes, stays open forever, or crashes due to a exception.
+- `Mono<T>` is 0 or 1 elements of T, which either completes with 0 or 1 element, never completes, or crashed due to an exception.
 
 But for people with a basic understanding of Java, I would recommend using blocking. This means a couple things:
 
-- if you have `Mono\<T>` and you want `T`, you call `.block()`
-- if you have `Flux\<T>` and you want `Mono\<T>`, you call `.collectList()`
-- if you have `Mono\<T>` and you want it to run but you don't want to wait for it to run, call `.subscribe()`
+- if you have `Mono<T>` and you want `T`, you call `.block()`
+- if you have `Flux<T>` and you want `Mono\<T>`, you call `.collectList()`
+- if you have `Mono<T>` and you want it to run but you don't want to wait for it to run, call `.subscribe()`
 
 the general rule is that if you don't call `.block()` or `.subscribe()`, it won't run.
 if you return a mono from a command, it will be ran.
